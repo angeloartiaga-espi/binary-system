@@ -9,6 +9,7 @@ import permissionRoutes from "./modules/permissions/permission.routes.js";
 import projectLocationRoutes from "./modules/project-locations/projectLocation.routes.js";
 import lotRoutes from "./modules/lots/lot.routes.js";
 import lotQuotationRoutes from "./modules/lot-quotations/lotQuotation.routes.js";
+import acknowledgementReceiptRoutes from "./modules/acknowledgement-receipts/acknowledgementReceipt.route.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use("/api/permissions", permissionRoutes);
 app.use("/api/project-locations", projectLocationRoutes);
 app.use("/api/lots", lotRoutes);
 app.use("/api/lot-quotations", lotQuotationRoutes);
+app.use("/api/acknowledgement-receipts", acknowledgementReceiptRoutes);
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });

@@ -25,6 +25,8 @@ import LotsList from "./pages/lots/LotsList";
 
 import LotQuotationList from "./pages/lot-quotations/LotQuotationList";
 
+import AcknowledgementReceipts from "./pages/AcknowledgementReceipts";
+
 import { fetchMe } from "./features/auth/authSlice";
 
 export default function App() {
@@ -85,6 +87,11 @@ export default function App() {
             <Route
               path="/lots/:lotId/quotations"
               element={<LotQuotationList />}
+            />
+            {/* Acknowledgement Receipts */}
+            <Route
+              path="/acknowledgement-receipts"
+              element={<AcknowledgementReceipts />}
             />
           </Route>
         </Route>

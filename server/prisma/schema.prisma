@@ -78,8 +78,8 @@ model User {
   spouseName String?
 
   // Identification
-  idImage String?
-  faceImage String?   // camera-captured registration photo (Cloudinary URL)
+  idImage   String?
+  faceImage String? // camera-captured registration photo (Cloudinary URL)
 
   // Referral Information
   referralCode String  @unique
@@ -212,7 +212,7 @@ model LotQuotation {
   // Proposed house/floor area
   floorAreaSqm Decimal @db.Decimal(10, 2)
 
-   // Pricing
+  // Pricing
   totalContractPrice Decimal @db.Decimal(15, 2)
 
   // Payment
@@ -232,4 +232,49 @@ model LotQuotation {
   updatedAt DateTime @updatedAt
 
   @@index([lotId])
+}
+
+model AcknowledgementReceipt {
+  id String @id @default(uuid()) @db.Uuid
+
+  transactionType String
+
+  paidBy         String
+  paidByIDNumber String
+
+  receivedBy         String
+  receivedByIDNumber String
+
+  amount             Decimal @db.Decimal(15, 2)
+  totalContractPrice Decimal @db.Decimal(15, 2)
+
+  paymentFor ReceiptPaymentFor[]
+
+  paidDate     DateTime @db.Date
+  paidLocation String
+
+  witnessOne String?
+  witnessTwo String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([paidBy])
+  @@index([receivedBy])
+  @@index([paidDate])
+  @@index([transactionType])
+}
+
+model ReceiptPaymentFor {
+  id String @id @default(uuid()) @db.Uuid
+
+  acknowledgementReceiptId String @db.Uuid
+
+  description String
+
+  acknowledgementReceipt AcknowledgementReceipt @relation(fields: [acknowledgementReceiptId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([acknowledgementReceiptId])
 }

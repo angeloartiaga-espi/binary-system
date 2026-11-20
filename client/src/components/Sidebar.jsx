@@ -24,6 +24,12 @@ const NAV_ITEMS = [
   },
 
   {
+    label: "Acknowledgement Receipts",
+    permission: "manage_properties",
+    to: "/acknowledgement-receipts",
+  },
+
+  {
     label: "Role management",
     permission: "manage_roles",
     children: [
