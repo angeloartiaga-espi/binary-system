@@ -26,7 +26,16 @@ const NAV_ITEMS = [
   {
     label: "Acknowledgement Receipts",
     permission: "manage_properties",
-    to: "/acknowledgement-receipts",
+    children: [
+      {
+        label: "Business Associate Template",
+        to: "/business-associate-receipts",
+      },
+      {
+        label: "External Template",
+        to: "/acknowledgement-receipts",
+      },
+    ],
   },
 
   {

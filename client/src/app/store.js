@@ -6,7 +6,6 @@ import permissionsReducer from "../features/permissions/permissionsSlice";
 import projectLocationsReducer from "../features/projectLocations/projectLocationsSlice";
 import lotsReducer from "../features/lots/lotsSlice";
 import lotQuotationsReducer from "../features/lotQuotations/lotQuotationsSlice.js";
-import acknowledgementReceiptsReducer from "../features/acknowledgementReceipts/acknowledgementReceiptsSlice";
 
 export const store = configureStore({
   reducer: {
@@ -17,6 +16,5 @@ export const store = configureStore({
     projectLocations: projectLocationsReducer,
     lots: lotsReducer,
     lotQuotations: lotQuotationsReducer,
-    acknowledgementReceipts: acknowledgementReceiptsReducer,
   },
 });

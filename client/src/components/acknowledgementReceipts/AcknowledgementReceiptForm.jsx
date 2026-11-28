@@ -14,6 +14,7 @@ function FormField({
       <label className="mb-1 block text-sm font-medium text-gray-700">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
+
       <input
         className={inputClass}
         type={type}
@@ -28,12 +29,7 @@ function FormField({
   );
 }
 
-export default function AcknowledgementReceiptForm({
-  receipt,
-  setReceipt,
-  onSave,
-  saving,
-}) {
+export default function AcknowledgementReceiptForm({ receipt, setReceipt }) {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -70,7 +66,8 @@ export default function AcknowledgementReceiptForm({
   };
 
   return (
-    <form onSubmit={onSave} className="space-y-6">
+    <div className="space-y-6">
+      {/* Transaction Information */}
       <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <h2 className="mb-4 text-lg font-semibold text-[#004369]">
           Transaction Information
@@ -81,6 +78,7 @@ export default function AcknowledgementReceiptForm({
             <label className="mb-1 block text-sm font-medium text-gray-700">
               Transaction Type <span className="text-red-500">*</span>
             </label>
+
             <select
               name="transactionType"
               value={receipt.transactionType}
@@ -166,6 +164,7 @@ export default function AcknowledgementReceiptForm({
         </div>
       </section>
 
+      {/* Payment Description */}
       <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
@@ -212,6 +211,7 @@ export default function AcknowledgementReceiptForm({
         </div>
       </section>
 
+      {/* Witness Information */}
       <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <h2 className="mb-4 text-lg font-semibold text-[#004369]">
           Witness Information
@@ -234,13 +234,10 @@ export default function AcknowledgementReceiptForm({
         </div>
       </section>
 
-      <button
-        type="submit"
-        disabled={saving}
-        className="w-full rounded-lg bg-[#004369] px-5 py-3 font-semibold text-white hover:bg-[#00334f] disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {saving ? "Saving Receipt..." : "Save Acknowledgement Receipt"}
-      </button>
-    </form>
+      <p className="text-center text-sm text-gray-500">
+        Your receipt preview updates automatically. Use the PDF preview to
+        download your acknowledgement receipt.
+      </p>
+    </div>
   );
 }
