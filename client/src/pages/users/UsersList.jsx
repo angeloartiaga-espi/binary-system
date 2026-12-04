@@ -1,19 +1,19 @@
-
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchUsers, deleteUser } from '../../features/users/usersSlice';
-import StatusBadge from '../../components/StatusBadge';
-import ConfirmDialog from '../../components/ConfirmDialog';
-import UserFormModal from './UserFormModal';
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUsers, deleteUser } from "../../features/users/usersSlice";
+import StatusBadge from "../../components/StatusBadge";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import UserFormModal from "./UserFormModal";
+import UserAvatar from "../../components/UserAvatar";
 
 export default function UsersList() {
   const dispatch = useDispatch();
 
   const { list, page, totalPages, status } = useSelector(
-    (state) => state.users
+    (state) => state.users,
   );
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   // undefined = closed
   // null = add mode
@@ -48,15 +48,13 @@ export default function UsersList() {
     refresh();
   };
 
-  const isLoading = status === 'loading';
+  const isLoading = status === "loading";
 
   return (
     <div className="p-8">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="font-serif text-2xl text-brand-dark">
-          Users
-        </h1>
+        <h1 className="font-serif text-2xl text-brand-dark">Users</h1>
 
         <button
           onClick={() => setFormModalUser(null)}
@@ -111,10 +109,7 @@ export default function UsersList() {
             {/* No users */}
             {!isLoading && list.length === 0 && (
               <tr>
-                <td
-                  className="p-6 text-center text-gray-500"
-                  colSpan={5}
-                >
+                <td className="p-6 text-center text-gray-500" colSpan={5}>
                   No users found.
                 </td>
               </tr>
@@ -125,16 +120,19 @@ export default function UsersList() {
               <tr
                 key={user.id}
                 className={`border-b last:border-0 ${
-                  isLoading ? 'opacity-60' : ''
+                  isLoading ? "opacity-60" : ""
                 }`}
               >
                 <td className="p-3">
-                  {user.firstName} {user.lastName}
+                  <div className="flex items-center gap-3">
+                    <UserAvatar user={user} />
+                    <span>
+                      {user.firstName} {user.lastName}
+                    </span>
+                  </div>
                 </td>
 
-                <td className="p-3">
-                  {user.email}
-                </td>
+                <td className="p-3">{user.email}</td>
 
                 <td className="p-3">
                   <StatusBadge status={user.membershipStatus} />

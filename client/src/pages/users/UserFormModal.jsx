@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import FormInput from "../../components/FormInput";
 import Modal from "../../components/Modal";
 import { createUser, updateUser } from "../../features/users/usersSlice";
+import UserPhotos from "../../components/UserPhotos";
 
 const MEMBERSHIP_OPTIONS = ["BRONZE", "SILVER", "GOLD", "PLATINUM"];
 
@@ -65,6 +66,9 @@ export default function UserFormModal({ existingUser, onClose, onSaved }) {
   return (
     <Modal title={isEdit ? "Edit user" : "Add new user"} onClose={onClose}>
       {error && <p className="text-red-600 mb-4 text-sm">{error}</p>}
+
+      {/* when editing, show the photos this person submitted (read-only) */}
+      {isEdit && <UserPhotos user={existingUser} />}
 
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
