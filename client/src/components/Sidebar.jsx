@@ -12,11 +12,19 @@ const NAV_ITEMS = [
   },
 
   {
-    label: "User management",
-    to: "/users",
+    label: "Users",
     permission: "manage_users",
+    children: [
+      {
+        label: "User List",
+        to: "/users",
+      },
+      {
+        label: "Organizational Users List",
+        to: "/users/pyramid",
+      },
+    ],
   },
-
   {
     label: "Inventory Management",
     permission: "manage_properties",

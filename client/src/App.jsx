@@ -28,6 +28,8 @@ import LotQuotationList from "./pages/lot-quotations/LotQuotationList";
 import AcknowledgementReceipts from "./pages/AcknowledgementReceipts";
 import BusinessAssociateReceipts from "./pages/BusinessAssociateReceipts";
 
+import UsersPyramid from "./pages/users/UsersPyramid";
+
 import { fetchMe } from "./features/auth/authSlice";
 
 export default function App() {
@@ -62,6 +64,9 @@ export default function App() {
           {/* User management */}
           <Route element={<RequirePermission permission="manage_users" />}>
             <Route path="/users" element={<UsersList />} />
+
+            {/* Users Pyramid */}
+            <Route path="/users/pyramid" element={<UsersPyramid />} />
           </Route>
 
           {/* Role management */}
