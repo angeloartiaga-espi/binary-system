@@ -1,6 +1,20 @@
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import {
+  FaTachometerAlt,
+  FaUsers,
+  FaSitemap,
+  FaBuilding,
+  FaReceipt,
+  FaFileInvoice,
+  FaUserShield,
+  FaList,
+  FaUserTag,
+  FaUserTie,
+  FaKey,
+  FaSignOutAlt,
+} from "react-icons/fa";
 import { logout } from "../features/auth/authSlice";
 
 // Items with `children` render as expandable navigation groups.
@@ -8,39 +22,47 @@ import { logout } from "../features/auth/authSlice";
 const NAV_ITEMS = [
   {
     label: "Dashboard",
+    icon: FaTachometerAlt,
     to: "/dashboard",
   },
 
   {
     label: "Users",
+    icon: FaUsers,
     permission: "manage_users",
     children: [
       {
         label: "User List",
+        icon: FaList,
         to: "/users",
       },
       {
-        label: "Organizational Users List",
+        label: "Organizational Chart",
+        icon: FaSitemap,
         to: "/users/pyramid",
       },
     ],
   },
   {
     label: "Inventory Management",
+    icon: FaBuilding,
     permission: "manage_properties",
     to: "/properties",
   },
 
   {
     label: "Acknowledgement Receipts",
+    icon: FaReceipt,
     permission: "manage_properties",
     children: [
       {
         label: "Business Associate Template",
+        icon: FaUserTie,
         to: "/business-associate-receipts",
       },
       {
         label: "External Template",
+        icon: FaFileInvoice,
         to: "/acknowledgement-receipts",
       },
     ],
@@ -48,14 +70,17 @@ const NAV_ITEMS = [
 
   {
     label: "Role management",
+    icon: FaUserShield,
     permission: "manage_roles",
     children: [
       {
         label: "Role List",
+        icon: FaList,
         to: "/roles",
       },
       {
         label: "Assign Role",
+        icon: FaUserTag,
         to: "/roles/assign",
       },
     ],
@@ -63,14 +88,17 @@ const NAV_ITEMS = [
 
   {
     label: "Permission management",
+    icon: FaKey,
     permission: "manage_permissions",
     children: [
       {
         label: "Permission List",
+        icon: FaList,
         to: "/permissions",
       },
       {
         label: "Assign Permission",
+        icon: FaUserTag,
         to: "/permissions/assign",
       },
     ],
@@ -80,7 +108,7 @@ const NAV_ITEMS = [
 const linkClasses = ({ isActive }) =>
   `block px-4 py-3 text-sm rounded-md mb-1 border-l-4 transition-colors ${
     isActive
-      ? "border-brand-gold bg-white/10 font-semibold"
+      ? "border-brand-gold bg-white/10 text-white font-semibold"
       : "border-transparent text-gray-300 hover:bg-white/5"
   }`;
 
@@ -102,6 +130,7 @@ function Logo({ idPrefix }) {
           viewBox="0 0 720 520"
           role="img"
           aria-label="EstateLink"
+          className="h-full w-full p-1"
         >
           <defs>
             <linearGradient
@@ -163,7 +192,7 @@ function Logo({ idPrefix }) {
 
       <span className="text-xl font-bold tracking-wide">
         <span className="text-[#d9a93f]">Estate</span>
-        <span className="text-[#0b6b4a]">Link</span>
+        <span className="text-emerald-400">Link</span>
       </span>
     </div>
   );
@@ -176,11 +205,27 @@ function Logo({ idPrefix }) {
 function NavGroup({ item, onNavigate }) {
   const location = useLocation();
 
-  const hasActiveChild = item.children.some(
-    (child) => location.pathname === child.to,
-  );
+  // Match exact child routes and nested ones (e.g. /roles/12/edit)
+  const isChildActive = (child) =>
+    location.pathname === child.to ||
+    location.pathname.startsWith(child.to + "/");
+
+  // If one child is a prefix of a sibling (e.g. /roles and /roles/assign),
+  // only the most specific match counts as active.
+  const activeChild = item.children
+    .filter(isChildActive)
+    .sort((a, b) => b.to.length - a.to.length)[0];
+
+  const hasActiveChild = Boolean(activeChild);
 
   const [open, setOpen] = useState(hasActiveChild);
+  const [prevHasActiveChild, setPrevHasActiveChild] = useState(hasActiveChild);
+
+  // Re-open the group when navigation lands on one of its children
+  if (hasActiveChild !== prevHasActiveChild) {
+    setPrevHasActiveChild(hasActiveChild);
+    if (hasActiveChild) setOpen(true);
+  }
 
   return (
     <div className="mb-1">
@@ -194,7 +239,12 @@ function NavGroup({ item, onNavigate }) {
             : "border-transparent text-gray-300 hover:bg-white/5"
         }`}
       >
-        <span>{item.label}</span>
+        <span className="flex items-center gap-3">
+          {item.icon && (
+            <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
+          {item.label}
+        </span>
 
         <span
           aria-hidden="true"
@@ -206,23 +256,33 @@ function NavGroup({ item, onNavigate }) {
 
       {open && (
         <div className="ml-3 mt-1 border-l border-white/10 pl-2">
-          {item.children.map((child) => (
-            <NavLink
-              key={child.to}
-              to={child.to}
-              end
-              onClick={onNavigate}
-              className={({ isActive }) =>
-                `block px-4 py-2 text-sm rounded-md mb-1 transition-colors ${
-                  isActive
+          {item.children.map((child) => {
+            const active = child === activeChild;
+
+            return (
+              <NavLink
+                key={child.to}
+                to={child.to}
+                end
+                onClick={onNavigate}
+                className={`block px-4 py-2 text-sm rounded-md mb-1 transition-colors ${
+                  active
                     ? "bg-white/10 text-brand-gold font-semibold"
                     : "text-gray-400 hover:bg-white/5 hover:text-white"
-                }`
-              }
-            >
-              {child.label}
-            </NavLink>
-          ))}
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  {child.icon && (
+                    <child.icon
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {child.label}
+                </span>
+              </NavLink>
+            );
+          })}
         </div>
       )}
     </div>
@@ -236,9 +296,17 @@ function NavGroup({ item, onNavigate }) {
 export default function Sidebar({ permissions = [] }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   // Controls the mobile drawer
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // Close the mobile drawer on any route change (back/forward, redirects, clicks)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMobileOpen(false);
+  }
 
   // Only show navigation items the user has permission to access
   const visibleItems = NAV_ITEMS.filter(
@@ -253,7 +321,7 @@ export default function Sidebar({ permissions = [] }) {
   // Logout
   const handleLogout = () => {
     dispatch(logout());
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   /* =========================
@@ -307,6 +375,7 @@ export default function Sidebar({ permissions = [] }) {
     <>
       {/* =========================
           MOBILE TOP BAR
+          (page content needs pt-14 lg:pt-0)
       ========================= */}
 
       <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 bg-brand-dark px-4 text-white lg:hidden">
@@ -352,7 +421,7 @@ export default function Sidebar({ permissions = [] }) {
 
       <aside
         id="app-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col bg-brand-dark text-white transition-[transform,visibility] duration-200 ease-out lg:visible lg:static lg:min-h-screen lg:max-w-none lg:translate-x-0 lg:shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col bg-brand-dark text-white transition-[transform,visibility] duration-200 ease-out lg:visible lg:sticky lg:top-0 lg:h-screen lg:max-w-none lg:translate-x-0 lg:shrink-0 ${
           mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
@@ -402,7 +471,15 @@ export default function Sidebar({ permissions = [] }) {
                 onClick={closeMobileMenu}
                 className={linkClasses}
               >
-                {item.label}
+                <span className="flex items-center gap-3">
+                  {item.icon && (
+                    <item.icon
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {item.label}
+                </span>
               </NavLink>
             ),
           )}
@@ -418,7 +495,10 @@ export default function Sidebar({ permissions = [] }) {
             onClick={handleLogout}
             className="w-full rounded-md px-4 py-3 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white"
           >
-            Log out
+            <span className="flex items-center gap-3">
+              <FaSignOutAlt className="h-4 w-4" aria-hidden="true" />
+              Log out
+            </span>
           </button>
         </div>
       </aside>

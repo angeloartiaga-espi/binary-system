@@ -27,6 +27,7 @@ app.use("/api/permissions", permissionRoutes);
 app.use("/api/project-locations", projectLocationRoutes);
 app.use("/api/lots", lotRoutes);
 app.use("/api/lot-quotations", lotQuotationRoutes);
+
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });

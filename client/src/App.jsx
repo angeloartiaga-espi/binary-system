@@ -64,8 +64,6 @@ export default function App() {
           {/* User management */}
           <Route element={<RequirePermission permission="manage_users" />}>
             <Route path="/users" element={<UsersList />} />
-
-            {/* Users Pyramid */}
             <Route path="/users/pyramid" element={<UsersPyramid />} />
           </Route>
 
@@ -86,15 +84,17 @@ export default function App() {
           {/* Manage Properties */}
           <Route element={<RequirePermission permission="manage_properties" />}>
             <Route path="/properties" element={<ProjectLocationsList />} />
+
             <Route
               path="/properties/:projectLocationId/lots"
               element={<LotsList />}
             />
+
             <Route
               path="/lots/:lotId/quotations"
               element={<LotQuotationList />}
             />
-            {/* Acknowledgement Receipts */}
+
             <Route
               path="/acknowledgement-receipts"
               element={<AcknowledgementReceipts />}
