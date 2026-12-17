@@ -55,7 +55,7 @@ async function register(req, res, next) {
 
   let user;
   try {
-    user = await authService.registerUser(req.body, idImageUrl, faceImageUrl);
+    user = await registerUser(req.body, idImageUrl, faceImageUrl);
   } catch (err) {
     // registerUser only throws BEFORE the account exists, so these uploads are unused.
     await discardUploads(req.files);

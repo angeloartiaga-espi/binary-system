@@ -2,7 +2,7 @@ import prisma from "../../config/db.js";
 import { hashPassword, comparePassword } from "../../utils/password.js";
 import { generateReferralCode } from "../../utils/referralCode.js";
 import { signToken, verifyToken } from "../../utils/jwt.js";
-import { sendVerificationEmail } from "../../utils/email.js";
+// import { sendVerificationEmail } from "../../utils/email.js";
 
 const PRIVACY_NOTICE_VERSION = "v1.1-2026";
 
@@ -124,7 +124,7 @@ async function registerUser(
         privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
 
         // Account
-        emailVerified: false,
+        emailVerified: true,
       },
     });
 
